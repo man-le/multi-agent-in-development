@@ -1,0 +1,8 @@
+roles:
+  planner:     {agent: standin}
+  researcher:  {agent: standin}
+  coder:       {agent: standin}
+  test_writer: {agent: standin}
+  analyst:     {agent: standin}
+  reviewer:    {agent: standin, model: second}     # plays a second AI
+  integrator:  {agent: standin}

@@ -1,0 +1,14 @@
+# The Analyst first gives a wrong figure. The trusted server notices, and the Analyst corrects it.
+planner:
+  - answer: {subtasks: [{id: profit, role: analyst, task: Work out the profit for November 2026}]}
+analyst:
+  - call: [{tool: ledger_read_ledger, arguments: {period: "2026-11"}}]
+    answer:
+      summary: Profit in November 2026 was 9,600.25.
+      figures: [{metric: profit, period: "2026-11", value: 9600.25, unit: USD, source: "{source1}"}]
+  - call: [{tool: ledger_read_ledger, arguments: {period: "2026-11"}}]
+    answer:
+      summary: Profit in November 2026 was 8,600.25.
+      figures: [{metric: profit, period: "2026-11", value: 8600.25, unit: USD, source: "{source1}"}]
+reviewer:
+  - answer: {summary: No problems found.}

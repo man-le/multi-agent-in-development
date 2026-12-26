@@ -1,0 +1,11 @@
+name: general
+match: always                  # used when nothing else matches
+priority: 0
+agents: [planner, researcher, reviewer, integrator]
+risk:
+  default: low
+  high_when: [contract, legal, medical, salary, tax, compliance]
+verify:
+  low:  [source_check, data_exposure, review]
+  high: [source_check, data_exposure, independent_review]
+max_attempts: 2

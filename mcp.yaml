@@ -1,0 +1,3 @@
+# MCP servers the agents may use. Leave empty to run without any.
+# See examples/mcp.yaml for ready-made entries.
+servers: {}

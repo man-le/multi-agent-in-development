@@ -1,0 +1,14 @@
+# The Researcher reads the right order but gives a wrong amount. Code compares it with the record before anything is merged.
+planner:
+  - answer: {subtasks: [{id: look, role: researcher, task: Read order 1001}]}
+researcher:
+  - call: [{tool: orders_get_order, arguments: {order_id: "1001"}}]
+    answer:
+      summary: Order 1001 for Lotus Trading is 1,520.
+      claims: [{text: "Order 1001 for Lotus Trading is 1,520", source: "{source1}"}]
+  - call: [{tool: orders_get_order, arguments: {order_id: "1001"}}]
+    answer:
+      summary: Order 1001 for Lotus Trading is 1,250.
+      claims: [{text: "Order 1001 for Lotus Trading is 1,250", source: "{source1}"}]
+reviewer:
+  - answer: {summary: No problems found.}

@@ -1,0 +1,29 @@
+# Every layer is optional. A layer that is not plugged in is skipped.
+# A layer that is plugged in but broken stops the run instead of letting it through.
+
+sign_in:
+  provider: none            # none | local | oidc
+  # local: people and token hashes in users.yaml (python run.py add-user NAME)
+  # oidc:  issuer: https://login.example.com/  audience: devtemplate  permissions_claim: permissions
+
+permissions:
+  engine: none              # none | opa | http
+  # opa:  uses policies/*.rego   (python run.py install-opa)
+  # http: url: https://policy.example.com/decide
+
+agents:
+  require_compatibility_test: true   # an agent must pass `python run.py test-agent NAME` first
+  timeout_seconds: 1200
+  codex_limit_reads: auto            # Codex's shell reads only the work copy. auto = off on Windows, see README
+
+verification:
+  # A check that is fixed for a request but is not plugged in or did not run:
+  #   fail  = the result counts as failed, and the report says which check to plug in
+  #   label = the result is returned, marked NOT VERIFIED, and nothing is sent anywhere
+  when_a_check_did_not_run: fail
+
+limits:
+  max_subtasks: 12
+  max_parallel: 4
+
+runs_folder: .runs

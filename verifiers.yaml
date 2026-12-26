@@ -1,0 +1,38 @@
+# Checks on the result. `enabled`:
+#   auto  = run it when its tool is installed and set up, otherwise skip it and say so
+#   true  = required; a missing or broken tool leaves the result unverified
+#   false = never run it
+# `when`: always | code | financial | claims
+# `fix_role`: who gets the findings when it fails
+checks:
+  semgrep:
+    module: semgrep
+    enabled: auto
+    when: code
+    fix_role: coder
+    configs: [verifiers/semgrep-rules.yaml]     # add p/default for Semgrep's own rules (needs internet)
+    blocking: [ERROR, HIGH, CRITICAL]
+  sonarqube:
+    module: sonarqube
+    enabled: auto                               # needs SONAR_HOST_URL and SONAR_TOKEN
+    when: code
+    fix_role: coder
+    project_key: my-project
+    branch_analysis: false                      # true for editions with branch analysis
+  tests:
+    module: tests
+    enabled: auto                               # finds dotnet test, npm test or pytest
+    when: code
+    fix_role: coder
+    # command: dotnet test --nologo             # set this to override what it finds
+  source_check:
+    module: source_check
+    enabled: true
+    when: claims
+    fix_role: integrator
+  data_exposure:
+    module: data_exposure
+    enabled: true
+    when: always
+    fix_role: integrator
+  # Trusted finance MCP: recalculates every figure. See examples/verifiers.yaml.

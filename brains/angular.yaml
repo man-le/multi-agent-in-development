@@ -1,0 +1,6 @@
+# Your Angular notes and skills.
+name: angular
+vault: vault/Angular
+match:
+  files: ["*.component.ts", "*.component.html", "angular.json"]
+  keywords: [angular, rxjs]

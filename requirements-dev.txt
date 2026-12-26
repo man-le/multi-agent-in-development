@@ -1,0 +1,4 @@
+-r requirements.txt
+-r requirements-chatgpt.txt
+pytest>=8
+pytest-xdist>=3

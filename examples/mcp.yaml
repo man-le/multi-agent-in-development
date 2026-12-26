@@ -1,0 +1,25 @@
+# Copy the entries you want into mcp.yaml.
+servers:
+  # A server that runs on this computer.
+  github:
+    command: docker
+    args: [run, -i, --rm, -e, GITHUB_PERSONAL_ACCESS_TOKEN, ghcr.io/github/github-mcp-server]
+    env: {GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"}
+    roles: [researcher]
+
+  # A server on the network.
+  tickets:
+    url: https://mcp.example.com/mcp
+    headers: {Authorization: "Bearer ${TICKETS_TOKEN}"}
+    tools:
+      search:  {requires: tickets:read, writes: false, record: id}   # `record`: the field that holds the record ID
+      create:  {requires: tickets:write, writes: true}   # held back until the result is verified
+
+  # Your own server that checks the user itself. It receives a signed identity.
+  orders:
+    command: python
+    args: [mcp_servers/orders_server.py]
+    identity: signed
+    tools:
+      get_order:  {requires: orders:read, writes: false}
+      set_status: {requires: orders:write, writes: true}

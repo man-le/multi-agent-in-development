@@ -1,0 +1,30 @@
+$ python run.py doctor
+Settings: OK
+
+Agents
+  READY    codex
+  READY    claude
+  READY    copilot
+  READY    chatgpt
+
+Layers
+  Sign-in:      not plugged in, everyone is the user `local`
+  Permissions:  not plugged in, every request goes through
+  MCP servers:  not plugged in
+  Brains:       angular, common, dotnet
+
+Checks
+  semgrep: on
+  sonarqube: skipped, SONAR_HOST_URL and SONAR_TOKEN are not set in .env
+  tests: on, for projects with dotnet, npm or pytest tests
+  source_check: on
+  data_exposure: on
+
+Git: installed
+
+Fixed checks per workflow (a result is verified only when all of them ran and passed)
+  coding, low: semgrep, tests, source_check, data_exposure, review
+  coding, high: semgrep, sonarqube, tests, source_check, data_exposure, independent_review
+  financial-analysis, every risk: finance_mcp, source_check, data_exposure, independent_review
+  general, low: source_check, data_exposure, review
+  general, high: source_check, data_exposure, independent_review

@@ -1,0 +1,8 @@
+# Nothing plugged in: the request goes straight to the agents and the answer comes back.
+planner:
+  - answer: {subtasks: [{id: write, role: coder, task: Write hello.py}]}
+coder:
+  - write: {hello.py: "print(\"hello\")\n"}
+    answer: {summary: Wrote hello.py.}
+reviewer:
+  - answer: {summary: No problems found.}

@@ -1,0 +1,13 @@
+# Approved skill versions. Written by `python run.py approve-skills`.
+angular/add-search-box:
+  approved_by: template
+  date: '2026-12-23'
+  sha256: e71556a1ed72ddb8a4897d7e99fd75de2962d2818e83bed8bdd6496d5aa4f688
+dotnet/add-list-filter:
+  approved_by: template
+  date: '2026-12-23'
+  sha256: b83a0527a88db4756425b074a9984eb73018f84d4904e8b517bbec794fb5fd52
+orchestrator/pstack:
+  approved_by: template
+  date: '2026-12-23'
+  sha256: 7f8803895a6d8bc0282185b24e6f0b26951d91e3dd51c1819e4e204bcf16a8d4

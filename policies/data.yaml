@@ -1,0 +1,7 @@
+# Data the policies read.
+# Permission each kind of work needs. Leave a workflow out to let every signed-in user use it.
+workflow_permissions:
+  coding: run:coding
+  financial-analysis: run:finance
+# A prompt containing one of these is refused.
+blocked_terms: []

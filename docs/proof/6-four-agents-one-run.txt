@@ -1,0 +1,97 @@
+$ python run.py run "Add a stock lookup to the shop code, in the .NET style" --repo ../shop
+  Workflow: coding, risk: low, checks: semgrep, tests, source_check, data_exposure, review
+  Brains: common, dotnet
+  Starting the MCP gateway for the brains
+  Planning
+  Plan: code (coder); rules (researcher); tests (test_writer)
+  coder: Write stock.py
+  researcher: Find the rules for SQL
+  test_writer: Test stock.py
+  Combining the results
+  Verification, try 1 of 3
+  Check: semgrep
+  Check: tests
+  Check: source_check
+  Check: data_exposure
+  Findings: [semgrep] stock.py:5: SQL is built from text, which allows SQL injection. Use parameters. (python-sql-built-from-text); [tests] Tests failed.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_stock __________________________________
+
+    def test_stock():
+        db = sqlite3.connect(":memory:")
+        db.execute("CREATE TABLE stock (name TEXT, amount INTEGER)")
+        db.execute("INSERT INTO stock VALUES ('tea', 4)")
+        assert stock(db, "tea") == 4
+>       assert stock(db, "x' OR 1=1 --") == 0
+E       assert 4 == 0
+E        +  where 4 = stock(<sqlite3.Connection object at 0x7f9f7101f100>, "x' OR 1=1 --")
+
+test_stock.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED test_stock.py::test_stock - assert 4 == 0
+ +  where 4 = stock(<sqlite3.Connection object at 0x7f9f7101f100>, "x' OR 1=1 --")
+1 failed in 0.03s
+  coder corrects 2 finding(s)
+  Verification, try 2 of 3
+  Check: semgrep
+  Check: tests
+  Check: source_check
+  Check: data_exposure
+  Review
+# Done and verified. The result passed every check that is fixed for this kind of request.
+
+## Result
+
+Added stock() to stock.py. The SQL uses parameters.
+
+## Sources
+
+- stock() is in stock.py (file:stock.py:4)
+
+## Changed files (changes.patch)
+
+- stock.py
+- test_stock.py
+
+## Done after verification
+
+- Created the local branch agents/20261225-134240-479665. Your checked-out files did not change.
+
+## Checks that passed
+
+- semgrep
+- tests
+- source_check
+- data_exposure
+- independent_review
+
+## Checks that were skipped
+
+- sonarqube: SONAR_HOST_URL and SONAR_TOKEN not set in .env
+
+## Corrected along the way
+
+- [semgrep] stock.py:5: SQL is built from text, which allows SQL injection. Use parameters. (python-sql-built-from-text)
+- [tests] Tests failed.
+
+## Good to know
+
+- 1 file(s) with settings for other agent tools were left out of the work copies, such as CLAUDE.md. They stay in your repository.
+- A playbook note waits for review in dotnet: python run.py playbook approve dotnet 2026-12-25-20261225-134240-479665 --by YOUR-NAME
+
+## This run
+
+- Request: Add a stock lookup to the shop code, in the .NET style
+- Workflow: coding
+- Risk: low
+- Checks fixed before planning: semgrep, tests, source_check, data_exposure, review
+- Tries used: 2
+- Agents: planner: claude, coder: codex, researcher: chatgpt, test_writer: copilot, integrator: chatgpt, reviewer: claude
+- Brains: common, dotnet
+- Folder: ./.runs/20261225-134240-479665
+
+
+$ python run.py playbook
+pending    dotnet  2026-12-25-20261225-134240-479665
+

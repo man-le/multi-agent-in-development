@@ -1,0 +1,21 @@
+# Copy the entries you want under `checks:` in verifiers.yaml.
+checks:
+  # Compare every figure with a trusted MCP server that the agents cannot use.
+  finance_mcp:
+    module: mcp_figures
+    enabled: true
+    when: financial
+    fix_role: analyst
+    server: finance_trusted           # an entry in mcp.yaml with `agents: false`
+    tool: recalculate
+    arguments: {metric: "{metric}", period: "{period}"}
+    value: value                      # field in the tool's answer
+    tolerance: 0.01
+
+  # Any command: exit 0 = pass, 1 = fail, anything else = the tool broke.
+  lint:
+    module: command
+    enabled: true
+    when: code
+    fix_role: coder
+    command: npm run lint

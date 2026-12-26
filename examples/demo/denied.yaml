@@ -1,0 +1,6 @@
+# The Researcher asks for an order that belongs to someone else.
+planner:
+  - answer: {subtasks: [{id: look, role: researcher, task: Read order 1002}]}
+researcher:
+  - call: [{tool: orders_get_order, arguments: {order_id: "1002"}}]
+    answer: {status: blocked, summary: The order could not be read., blocked_by: "Access to order 1002"}

@@ -1,0 +1,54 @@
+# What the stand-in agent does in the coding part of the tour. The first try has a real mistake.
+planner:
+  - answer:
+      subtasks:
+        - {id: search, role: coder, task: Add the search function to orders.py, area: dotnet}
+        - {id: tests, role: test_writer, task: Write tests for the search function, depends_on: [search]}
+coder:
+  - call: [{tool: orders_get_order, arguments: {order_id: "1001"}}]
+    write:
+      orders.py: |
+        import sqlite3
+
+
+        def find_orders(db: sqlite3.Connection, customer: str) -> list[tuple]:
+            return db.execute(f"SELECT id, customer FROM orders WHERE customer = '{customer}'").fetchall()
+    answer:
+      summary: Added find_orders to orders.py.
+      claims: [{text: Order 1001 belongs to Lotus Trading, source: "{source1}"}]
+  - write:
+      orders.py: |
+        import sqlite3
+
+
+        def find_orders(db: sqlite3.Connection, customer: str) -> list[tuple]:
+            return db.execute("SELECT id, customer FROM orders WHERE customer = ?", (customer,)).fetchall()
+    answer:
+      summary: Added `find_orders` to orders.py. The SQL uses parameters.
+      claims: [{text: The search function is in orders.py, source: "file:orders.py:4"}]
+test_writer:
+  - write:
+      tests/test_orders.py: |
+        import sqlite3
+
+        from orders import find_orders
+
+
+        def database():
+            db = sqlite3.connect(":memory:")
+            db.execute("CREATE TABLE orders (id INTEGER, customer TEXT)")
+            db.executemany("INSERT INTO orders VALUES (?, ?)", [(1, "Lotus"), (2, "O'Neil")])
+            return db
+
+
+        def test_finds_a_customer():
+            assert find_orders(database(), "Lotus") == [(1, "Lotus")]
+
+
+        def test_a_quote_in_the_name_is_safe():
+            assert find_orders(database(), "O'Neil") == [(2, "O'Neil")]
+    answer: {summary: Added two tests.}
+integrator:
+  - answer: {summary: Added find_orders and its tests.}
+reviewer:
+  - answer: {summary: No problems found.}

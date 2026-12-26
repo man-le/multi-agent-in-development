@@ -1,0 +1,20 @@
+# Your .NET notes and skills. Point `vault` at your own Obsidian folder to use it.
+name: dotnet
+vault: vault/DotNet          # Windows paths work too: C:/Users/me/Obsidian/DotNet
+match:
+  files: ["*.cs", "*.csproj", "*.sln", "*.slnx"]
+  keywords: [.net, c#, asp.net, entity framework, dotnet]
+exclude_folders: [Private]   # never leaves the vault
+exclude_tags: [private]
+# requires: brain:dotnet     # permission needed, when a permission tool is plugged in
+skills:
+  folder: Skills
+  # approved_by: [team-lead]            # only these people may approve
+  # roles: {coder: [add-list-filter]}   # left out = every role gets every skill
+playbook:
+  folder: Playbook
+  visible_to: same_user      # or team
+  # Notes from past runs wait for review: python run.py playbook
+  expires_after_days: 182          # after this, a note needs approval again
+  # owner: team-lead               # who looks after the notes
+  # approved_by: [team-lead]       # only these people may approve

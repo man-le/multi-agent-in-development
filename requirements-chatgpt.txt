@@ -1,0 +1,2 @@
+# Only needed when a role uses the chatgpt agent.
+openai-agents>=0.29,<1

@@ -1,0 +1,71 @@
+# A small starter set that works without internet. Add p/default in verifiers.yaml for Semgrep's own rules.
+rules:
+  - id: csharp-sql-built-from-text
+    languages: [csharp]
+    severity: ERROR
+    message: SQL is built from text, which allows SQL injection. Use parameters.
+    patterns:
+      - pattern-either:
+          - pattern: new SqlCommand($"...{$X}...", ...)
+          - pattern: new SqlCommand("..." + $X, ...)
+          - pattern: new SqlCommand("..." + $X + "...", ...)
+          - pattern: $C.CommandText = $"...{$X}..."
+          - pattern: $C.CommandText = "..." + $X
+          - pattern: $C.CommandText = "..." + $X + "..."
+          - pattern: $DB.$T.FromSqlRaw($"...{$X}...", ...)
+          - pattern: $DB.$T.FromSqlRaw("..." + $X, ...)
+          - pattern: $DB.Database.ExecuteSqlRaw($"...{$X}...", ...)
+          - pattern: $DB.Database.ExecuteSqlRaw("..." + $X, ...)
+  - id: csharp-certificate-check-off
+    languages: [csharp]
+    severity: ERROR
+    message: Certificate checks are switched off. Remove this callback.
+    pattern-either:
+      - pattern: $H.ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+      - pattern: '$H.ServerCertificateCustomValidationCallback = (...) => true'
+  - id: python-sql-built-from-text
+    languages: [python]
+    severity: ERROR
+    message: SQL is built from text, which allows SQL injection. Use parameters.
+    pattern-either:
+      - pattern: $C.execute(f"...{$X}...", ...)
+      - pattern: $C.execute("..." + $X, ...)
+      - pattern: $C.execute("..." % $X, ...)
+      - pattern: $C.execute("...".format(...), ...)
+  - id: python-shell-command
+    languages: [python]
+    severity: ERROR
+    message: A command goes through the shell, which allows command injection. Pass a list and leave out shell=True.
+    patterns:
+      - pattern: subprocess.$F($CMD, ..., shell=True, ...)
+      - pattern-not: subprocess.$F("...", ..., shell=True, ...)
+  - id: js-sql-built-from-text
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: SQL is built from text, which allows SQL injection. Use parameters.
+    patterns:
+      - pattern-either:
+          - pattern: $DB.query(`$SQL${$X}...`, ...)
+          - pattern: $DB.query("..." + $X, ...)
+      - metavariable-regex: {metavariable: $DB, regex: (?i).*(db|sql|pool|client|conn).*}
+  - id: js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: eval runs text as code. Use a parser or a lookup instead.
+    patterns:
+      - pattern: eval($X)
+      - pattern-not: eval("...")
+  - id: angular-trusts-html
+    languages: [typescript]
+    severity: ERROR
+    message: This switches off Angular's protection against script injection. Bind the value normally, or clean it first.
+    pattern-either:
+      - pattern: $S.bypassSecurityTrustHtml($X)
+      - pattern: $S.bypassSecurityTrustScript($X)
+      - pattern: $S.bypassSecurityTrustUrl($X)
+      - pattern: $S.bypassSecurityTrustResourceUrl($X)
+  - id: private-key-in-code
+    languages: [generic]
+    severity: ERROR
+    message: A private key is in the code. Remove it and make a new one.
+    pattern-regex: '-----BEGIN [A-Z ]*PRIVATE KEY-----'

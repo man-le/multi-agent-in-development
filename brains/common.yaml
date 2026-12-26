@@ -1,0 +1,4 @@
+# Rules for every area. Always loaded.
+name: common
+vault: vault/Common          # a folder in this template, or a full path to your Obsidian vault
+match: always

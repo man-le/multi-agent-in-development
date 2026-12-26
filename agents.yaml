@@ -1,0 +1,15 @@
+# Which agent fills each role. Choices: codex, chatgpt, claude, copilot,
+# or the name of any file you add to adapters/.
+# "auto" takes the first agent in `prefer` that is installed, signed in and has passed the test.
+prefer: [codex, claude, copilot, chatgpt]
+
+roles:
+  planner:     {agent: auto}
+  researcher:  {agent: auto}
+  coder:       {agent: auto}
+  test_writer: {agent: auto}
+  analyst:     {agent: auto}
+  reviewer:    {agent: auto, different_from: coder}   # another AI than the one that wrote the result, when there is one
+  integrator:  {agent: auto}
+
+# Optional, per role:  fallback: claude    model: NAME    tools: [brain_search, orders_get_order]

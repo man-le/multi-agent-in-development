@@ -1,0 +1,28 @@
+$ opa version && opa test policies -v
+Version: 1.23.3
+policies/policies_test.rego:25:
+data.gateway.policies_test.test_empty_input: PASS (355.151µs)
+policies/policies_test.rego:19:
+data.gateway.policies_test.test_tool_no_identity: PASS (499.537µs)
+policies/policies_test.rego:18:
+data.gateway.policies_test.test_tool_allowed: PASS (570.319µs)
+policies/policies_test.rego:22:
+data.gateway.policies_test.test_tool_write_early: PASS (1.203084ms)
+policies/policies_test.rego:26:
+data.gateway.policies_test.test_prompt_allowed: PASS (1.077539ms)
+policies/policies_test.rego:21:
+data.gateway.policies_test.test_tool_permission: PASS (785.285µs)
+policies/policies_test.rego:24:
+data.gateway.policies_test.test_tool_no_permission_needed: PASS (799.776µs)
+policies/policies_test.rego:20:
+data.gateway.policies_test.test_tool_role: PASS (2.055161ms)
+policies/policies_test.rego:23:
+data.gateway.policies_test.test_tool_write_late: PASS (1.290853ms)
+policies/policies_test.rego:29:
+data.gateway.policies_test.test_brain: PASS (1.222341ms)
+policies/policies_test.rego:28:
+data.gateway.policies_test.test_prompt_blocked: PASS (1.69691ms)
+policies/policies_test.rego:27:
+data.gateway.policies_test.test_prompt_permission: PASS (1.948014ms)
+--------------------------------------------------------------------------------
+PASS: 12/12

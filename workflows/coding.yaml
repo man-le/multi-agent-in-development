@@ -1,0 +1,19 @@
+name: coding
+match:
+  keywords: [code, bug, fix, implement, refactor, function, class, api, endpoint, component, page, unit test,
+             c#, .net, angular, typescript, python, sql, repository, feature, compile, build]
+priority: 10
+needs_repo: true
+orchestrator_skills: [pstack]
+agent_mode: poteto-mode        # loaded into every agent on the run
+agents: [planner, researcher, coder, test_writer, reviewer, integrator]
+# The checks are fixed from this file before planning. An agent cannot shorten the list.
+# A result is verified only when every check for its risk ran and passed. Other plugged-in checks that fit are added.
+risk:
+  default: low
+  high_when: [payment, password, login, sign-in, security, permission, encryption, personal data, delete, migration]
+verify:
+  low:  [semgrep, tests, source_check, data_exposure, review]
+  high: [semgrep, sonarqube, tests, source_check, data_exposure, independent_review]
+max_attempts: 3                     # one limit for the whole run
+after_verified: [create_branch]     # create_branch | pull_request

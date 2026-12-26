@@ -1,0 +1,117 @@
+$ python -m pytest -v -n 4
+======================== 115 passed in 63.65s (0:01:03) ========================
+tests/test_adapters.py::test_agents_do_not_see_other_keys   PASSED
+tests/test_adapters.py::test_file_tools_stay_inside   PASSED
+tests/test_adapters.py::test_json_in_any_wrapping   PASSED
+tests/test_adapters.py::test_programs_next_to_python_are_found   PASSED
+tests/test_adapters.py::test_time_limit_also_ends_helpers   PASSED
+tests/test_adapters.py::test_windows_npm_command_files   PASSED
+tests/test_plugged_in.py::test_a_broken_server_stops_the_run   PASSED
+tests/test_plugged_in.py::test_a_misspelled_tool_is_reported   PASSED
+tests/test_plugged_in.py::test_a_permission_tool_that_goes_down_midway_stops_the_run   PASSED
+tests/test_plugged_in.py::test_a_permission_tool_that_is_down_lets_nothing_through   PASSED
+tests/test_plugged_in.py::test_a_token_ends_with_its_job   PASSED
+tests/test_plugged_in.py::test_an_edited_skill_waits_for_approval   PASSED
+tests/test_plugged_in.py::test_brain_permission   PASSED
+tests/test_plugged_in.py::test_brain_search_tool   PASSED
+tests/test_plugged_in.py::test_brains_match_and_reach_the_agents   PASSED
+tests/test_plugged_in.py::test_changed_pstack_stops_coding   PASSED
+tests/test_plugged_in.py::test_company_sign_in   PASSED
+tests/test_plugged_in.py::test_identity_tokens_are_for_one_server   PASSED
+tests/test_plugged_in.py::test_missing_permission_is_told_to_the_user   PASSED
+tests/test_plugged_in.py::test_missing_tool_permission   PASSED
+tests/test_plugged_in.py::test_no_write_when_the_result_failed   PASSED
+tests/test_plugged_in.py::test_permissions_need_sign_in   PASSED
+tests/test_plugged_in.py::test_playbook_is_written_and_found_by_the_same_user_only   PASSED
+tests/test_plugged_in.py::test_private_notes_stay_home   PASSED
+tests/test_plugged_in.py::test_roles_limit_tools   PASSED
+tests/test_plugged_in.py::test_the_example_files_are_valid   PASSED
+tests/test_plugged_in.py::test_writes_wait_for_verification   PASSED
+tests/test_real_agents.py::test_all_four_in_one_run   PASSED
+tests/test_real_agents.py::test_ten_cases[chatgpt]   PASSED
+tests/test_real_agents.py::test_ten_cases[claude]   PASSED
+tests/test_real_agents.py::test_ten_cases[codex]   PASSED
+tests/test_real_agents.py::test_ten_cases[copilot]   PASSED
+tests/test_reliability.py::test_a_calculated_figure_needs_a_second_source   PASSED
+tests/test_reliability.py::test_a_check_that_is_switched_off_does_not_count_as_passed   PASSED
+tests/test_reliability.py::test_a_claim_about_a_list_names_its_record   PASSED
+tests/test_reliability.py::test_a_correct_answer_in_other_words_passes   PASSED
+tests/test_reliability.py::test_a_note_that_changed_or_expired_is_not_used[<lambda>-changed]   PASSED
+tests/test_reliability.py::test_a_note_that_changed_or_expired_is_not_used[<lambda>-expired0]   PASSED
+tests/test_reliability.py::test_a_note_that_changed_or_expired_is_not_used[<lambda>-expired1]   PASSED
+tests/test_reliability.py::test_a_number_in_the_summary_needs_a_claim   PASSED
+tests/test_reliability.py::test_a_past_run_is_not_a_source   PASSED
+tests/test_reliability.py::test_a_result_without_its_checks_is_a_fail   PASSED
+tests/test_reliability.py::test_a_version_from_an_agent_is_never_used   PASSED
+tests/test_reliability.py::test_a_write_after_the_recheck   PASSED
+tests/test_reliability.py::test_a_wrong_detail_never_reaches_the_integrator[Order A-1 is 1,520-1,520]   PASSED
+tests/test_reliability.py::test_a_wrong_detail_never_reaches_the_integrator[Order A-1 is for Mekong Foods-Mekong Foods]   PASSED
+tests/test_reliability.py::test_a_wrong_detail_never_reaches_the_integrator[Order A-1 is from 4 November 2026-2026-11-04]   PASSED
+tests/test_reliability.py::test_a_wrong_detail_never_reaches_the_integrator[Order A-7 is for Lotus Trading-A-7]   PASSED
+tests/test_reliability.py::test_an_agent_can_say_there_is_no_evidence   PASSED
+tests/test_reliability.py::test_busy_records_can_compare_chosen_fields   PASSED
+tests/test_reliability.py::test_checks_are_fixed_before_any_agent_starts   PASSED
+tests/test_reliability.py::test_comparing_text[A loss of 20--20-missing2]   PASSED
+tests/test_reliability.py::test_comparing_text[About 12.3 million-12,345,678-missing1]   PASSED
+tests/test_reliability.py::test_comparing_text[In November 2026-2026-11-03-missing5]   PASSED
+tests/test_reliability.py::test_comparing_text[It fell 3%-3.4-missing3]   PASSED
+tests/test_reliability.py::test_comparing_text[On 03/11/2026-2026-11-03-missing4]   PASSED
+tests/test_reliability.py::test_comparing_text[Order PO-9-PO-90-missing7]   PASSED
+tests/test_reliability.py::test_comparing_text[Paid on 2026-02-30-x-missing8]   PASSED
+tests/test_reliability.py::test_comparing_text[Revenue was 8,601-8600-missing6]   PASSED
+tests/test_reliability.py::test_comparing_text[The total is 1.250,50-1250.5-missing0]   PASSED
+tests/test_reliability.py::test_high_risk_cannot_have_fewer_checks   PASSED
+tests/test_reliability.py::test_missing_evidence_stops_at_once[A-9-not available]   PASSED
+tests/test_reliability.py::test_missing_evidence_stops_at_once[broken-gave an error]   PASSED
+tests/test_reliability.py::test_no_write_when_the_record_changed[change0-version 3, now 4]   PASSED
+tests/test_reliability.py::test_no_write_when_the_record_changed[change1-not available now]   PASSED
+tests/test_reliability.py::test_nothing_is_sent_for_an_unverified_result   PASSED
+tests/test_reliability.py::test_one_agent_does_the_steps   PASSED
+tests/test_reliability.py::test_only_named_people_approve   PASSED
+tests/test_reliability.py::test_playbook_review   PASSED
+tests/test_reliability.py::test_risk_decides_the_list   PASSED
+tests/test_reliability.py::test_separate_work_stays_parallel   PASSED
+tests/test_reliability.py::test_statuses   PASSED
+tests/test_reliability.py::test_step_by_step_work_goes_to_one_agent   PASSED
+tests/test_reliability.py::test_the_claim_carries_the_record_id   PASSED
+tests/test_reliability.py::test_the_label_setting_returns_it_as_not_verified   PASSED
+tests/test_reliability.py::test_the_reviewer_comes_after_the_code_and_sees_the_records   PASSED
+tests/test_reliability.py::test_the_reviewer_is_compared_with_the_ai_whose_part_is_used   PASSED
+tests/test_reliability.py::test_the_same_ai_cannot_judge_a_high_risk_result   PASSED
+tests/test_reliability.py::test_the_tries_are_one_limit_for_both_checks   PASSED
+tests/test_reliability.py::test_two_agents_do_not_change_the_same_file   PASSED
+tests/test_workflow.py::test_a_broken_check_is_unverified_not_failed   PASSED
+tests/test_workflow.py::test_a_later_subtask_sees_the_earlier_change   PASSED
+tests/test_workflow.py::test_a_required_check_that_is_missing_is_unverified   PASSED
+tests/test_workflow.py::test_agent_settings_in_the_repository_are_hidden   PASSED
+tests/test_workflow.py::test_agents_can_ask_for_more_work_once   PASSED
+tests/test_workflow.py::test_an_agent_that_keeps_failing_ends_the_run   PASSED
+tests/test_workflow.py::test_an_untested_agent_is_not_used   PASSED
+tests/test_workflow.py::test_attempt_limit   PASSED
+tests/test_workflow.py::test_bad_plans_are_corrected   PASSED
+tests/test_workflow.py::test_code_checks_run_when_the_workflow_does_not_list_them   PASSED
+tests/test_workflow.py::test_deleting_an_existing_test_does_not_help   PASSED
+tests/test_workflow.py::test_every_agent_on_a_coding_run_gets_poteto_mode   PASSED
+tests/test_workflow.py::test_failing_tests_go_back   PASSED
+tests/test_workflow.py::test_fallback_agent_takes_over   PASSED
+tests/test_workflow.py::test_nothing_plugged_in_goes_straight_through   PASSED
+tests/test_workflow.py::test_npm_projects   PASSED
+tests/test_workflow.py::test_old_problems_are_not_blamed_on_the_change   PASSED
+tests/test_workflow.py::test_other_runs_do_not_get_poteto_mode   PASSED
+tests/test_workflow.py::test_overlapping_changes_go_to_the_integrator   PASSED
+tests/test_workflow.py::test_plan_rules   PASSED
+tests/test_workflow.py::test_pull_request   PASSED
+tests/test_workflow.py::test_result_is_a_new_branch_and_the_repository_is_untouched   PASSED
+tests/test_workflow.py::test_reviewer_is_another_agent_when_there_is_one   PASSED
+tests/test_workflow.py::test_semgrep_finding_goes_back_to_the_coder   PASSED
+tests/test_workflow.py::test_sonarqube_gate   PASSED
+tests/test_workflow.py::test_sources_must_exist   PASSED
+tests/test_workflow.py::test_subtasks_run_at_the_same_time   PASSED
+tests/test_workflow.py::test_the_same_finding_twice_stops_the_run   PASSED
+tests/test_workflow.py::test_unknown_names_are_reported   PASSED
+tests/test_workflow.py::test_without_a_repository   PASSED
+tests/test_workflow.py::test_workflow_choice[Add a revenue endpoint-True-coding]   PASSED
+tests/test_workflow.py::test_workflow_choice[Fix the bug in the invoice page-True-coding]   PASSED
+tests/test_workflow.py::test_workflow_choice[What was our profit and revenue last month?-False-financial-analysis]   PASSED
+tests/test_workflow.py::test_workflow_choice[Who is on holiday?-False-general]   PASSED
+tests/test_workflow.py::test_workflow_choice[Write a letter about the capital-False-general]   PASSED

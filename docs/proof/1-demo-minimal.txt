@@ -1,0 +1,49 @@
+$ python run.py demo      (fresh copy, only requirements.txt installed: no OPA, no Semgrep, no pytest)
+
+=== Nothing plugged in: the agents do the work, but no check ran, so it does not pass
+    outcome: failed  Did not run: semgrep, tests, source_check, data_exposure. A result without its checks does not pass. See: python run.py doctor
+    passed: independent_review
+    skipped: semgrep: not plugged in
+    skipped: tests: not plugged in
+    skipped: source_check: not plugged in
+    skipped: data_exposure: not plugged in
+
+=== Coding: the first try has SQL injection, but a check that must run is not installed
+    outcome: failed  Did not run: tests. A result without its checks does not pass. See: python run.py doctor
+    found and corrected: [semgrep] orders.py:5: SQL is built from text, which allows SQL injection. Use parameters. (python-sql-built-from-text)
+    passed: semgrep
+    passed: source_check
+    passed: data_exposure
+    passed: independent_review
+    skipped: tests: pytest is not installed
+    skipped: sonarqube: SONAR_HOST_URL and SONAR_TOKEN not set in .env
+
+=== Finance: the first figure is wrong
+    outcome: verified
+    found and corrected: [finance_mcp] profit 2026-11: The value 9600.25 does not match the trusted calculation. Work it out again from the source data.
+    passed: finance_mcp
+    passed: source_check
+    passed: data_exposure
+    passed: independent_review
+
+=== Finance: there is no data for that month
+    outcome: no_evidence  Missing: "profit 2031-01": what read_ledger of ledger was asked for is not available.
+
+=== An answer with an invented amount
+    outcome: verified
+    found and corrected: Before the merge, [source_check] tool:02-look-1#1001: "Order 1001 for Lotus Trading is 1,520": this source does not have 1,520. Correct the claim, or cite the source that has it.
+    found and corrected: Before the merge, [source_check] summary: No claim backs 1,520. Add a claim or figure with its source, or leave it out.
+    passed: source_check
+    passed: data_exposure
+    passed: independent_review
+
+=== A record that belongs to someone else
+    outcome: blocked  The researcher could not finish "Read order 1002": Access to order 1002
+    no permission: Some data behind the tool orders_get_order is not available to you.
+
+=== A person who is not signed in
+    outcome: refused  This sign-in token is not known.
+
+The permission part was left out, because OPA is not installed. Run: python run.py install-opa
+
+7 of 7 parts ended as expected.

@@ -1,0 +1,8 @@
+name: financial-analysis
+match:
+  keywords: [revenue, profit, margin, balance sheet, cash flow, financial, finance, invoice, earnings, budget, expense]
+priority: 20
+agents: [planner, researcher, analyst, reviewer, integrator]
+risk: high
+verify: [finance_mcp, source_check, data_exposure, independent_review]   # finance_mcp is the second source
+max_attempts: 3

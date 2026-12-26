@@ -1,0 +1,8 @@
+# The ledger has nothing for this month. The run stops at once and says what is missing.
+planner:
+  - answer: {subtasks: [{id: profit, role: analyst, task: Work out the profit for January 2031}]}
+analyst:
+  - call: [{tool: ledger_read_ledger, arguments: {period: "2031-01"}}]
+    answer:
+      summary: Profit in January 2031 was 9,000.
+      figures: [{metric: profit, period: "2031-01", value: 9000, unit: USD, source: "{source1}"}]
